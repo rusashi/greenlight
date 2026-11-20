@@ -74,13 +74,185 @@ git commit -m "Initialize Greenlight development workbook"
 git status --short --branch
 ```
 
-Expected initially: an empty repository on `main`.
+### Checkpoint 1.0 — Create a short-lived feature branch
+
+**Objective:** Isolate Chapter 2.1 implementation from `main`.
+
+In trunk-based development, branches should remain short-lived.
+We'll merge this branch back into `main` after independent verification.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+git switch -c feat/ch02-project-setup
+
+git status --short --branch
+```
+
+### Checkpoint 1.1 — Create the Chapter 2.1 specification
+
+**Objective:** Describe the required Go project structure before implementation.
+
+**Source:** `project-setup.pdf`, Chapter 2.1.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+mkdir -p specs
+
+cat > specs/ch02-project-setup.md <<'SPEC'
+# Specification — Chapter 2.1: Project Setup
+
+## Source
+
+Project Setup and Skeleton Structure.
+
+## Module
+
+github.com/rusashi/greenlight
+
+## Required structure
+
+greenlight/
+├── bin/
+├── cmd/
+│   └── api/
+│       └── main.go
+├── internal/
+├── migrations/
+├── remote/
+├── go.mod
+└── Makefile
+
+## Requirements
+
+R1. Initialize the Go module as github.com/rusashi/greenlight.
+
+R2. Create the directories:
+- bin
+- cmd/api
+- internal
+- migrations
+- remote
+
+R3. Create an empty Makefile.
+
+R4. Implement cmd/api/main.go using package main.
+
+R5. The program prints exactly:
+Hello world!
+
+## Acceptance criteria
+
+AC1. go.mod declares github.com/rusashi/greenlight.
+
+AC2. All required directories exist.
+
+AC3. go run ./cmd/api prints exactly:
+Hello world!
+
+AC4. go test ./... succeeds.
+
+AC5. No HTTP server, database, external dependencies,
+or functionality from later chapters is introduced.
+
+## Development constraints
+
+- Implement only Chapter 2.1.
+- Work on feat/ch02-project-setup.
+- Do not modify unrelated repositories.
+- Do not activate Harvester or Compound Engineering skills.
+- Do not commit, merge, or push automatically.
+- The user performs independent verification before merging.
+SPEC
+```
+
+### Checkpoint 1.2 — Codex implements Chapter 2.1
+
+**Objective:** Implement the approved specification.
+
+**Agent:** Codex CLI
+**Specification:** `specs/ch02-project-setup.md`
+**Branch:** `feat/ch02-project-setup`
+
+Codex may create project files but must not commit, merge or push.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+codex --sandbox workspace-write --ask-for-approval on-request --no-alt-screen \
+  "Read specs/ch02-project-setup.md and implement Chapter 2.1.
+
+  Follow the specification exactly.
+
+  Use Go module github.com/rusashi/greenlight.
+
+  Create the required project structure and Hello World program.
+
+  Preserve empty directories using .gitkeep files where necessary.
+
+  Do not implement functionality from future chapters.
+  Do not modify the specification or workbook.
+  Do not invoke external plugins or skills.
+  Do not commit, merge, switch branches, or push.
+
+  Run go test ./... and go run ./cmd/api.
+
+  Report the files changed, tests executed, and any discrepancies."
+```
+
+### Checkpoint 1.3 — Independently verify Chapter 2.1
+
+**Objective:** Verify the implementation outside Codex's sandbox.
+
+Codex reported successful tests, but we independently repeat them before accepting the change.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+go test ./...
+```
+
+**Expected:** The Go package compiles successfully. There are no test files yet.
+
+### Checkpoint 1.4 — Verify the application
+
+**Objective:** Confirm that Greenlight produces the exact output required by Chapter 2.1.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+go run ./cmd/api
+```
+
+**Expected output:** `Hello world!`
+
+### Checkpoint 1.5 — Review changes before committing
+
+**Objective:** Inspect all files created or modified during Chapter 2.1.
+
+This checkpoint is read-only. It does not stage or commit files.
+
+```sh
+cd "$(git rev-parse --show-toplevel)"
+
+git status --short --branch
+git diff -- docs/workbook.md
+git ls-files --others --exclude-standard
+```
+
+**Review criteria:**
+
+- The workbook contains our completed checkpoints.
+- Only Chapter 2.1 application files were introduced.
+- The specification remains unchanged by Codex.
+- No unexpected files will be committed.
 
 ## Chapter 2.1 — Project Setup
 
 **Source:** `project-setup.pdf`
 
-**Status:** Not started
+**Status:** Implementation verified; awaiting commit and merge
 
 **Specification:** `specs/ch02-project-setup.md`
 
@@ -99,10 +271,10 @@ Expected initially: an empty repository on `main`.
 
 ### Implementation
 
-Not started. We will add executable cells after creating the specification.
+Implemented by Codex. Independent compilation and output checks passed.
 
 ## Development log
 
 | Chapter | Branch | Status | Commit |
 |---|---|---|---|
-| 2.1 | feat/ch02-project-setup | Not started | — |
+| 2.1 | feat/ch02-project-setup | Verified; awaiting commit | — |
